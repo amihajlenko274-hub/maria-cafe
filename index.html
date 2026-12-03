@@ -1,11 +1,17 @@
-<title data-keep>Кофейня Maria</title>
-<meta name="claude:viewport-fit-sides" content="cover" data-keep>
-<link data-keep rel="preconnect" href="https://fonts.googleapis.com">
-<link data-keep rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
-<style data-keep>
-/* Layout: тёмно-зелёный главный блок с вращающимся кольцом вокруг логотипа, ниже светлое меню с пунктирными лидерами цен, внизу контакты. Админ-панель выезжает справа. */
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Кофейня Maria: меню, адрес и часы работы.">
+<title>Кофейня Maria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Layout: тёмно-зелёный главный блок с вращающимся кольцом вокруг логотипа, ниже светлое меню с пунктирными лидерами цен, внизу контакты. Панель владельца выезжает справа. */
 :root{
+  color-scheme:light;
   --bg:#EDEFE8; --surface:#F7F8F3; --fg:#17231F; --muted:#55645D; --line:#C9D0C4;
   --brand:#2F5D50; --on-brand:#F4F6EF; --accent:#D9A21B; --danger:#B3382C;
   --hero-bg:#2A5246; --hero-fg:#F1F4EC; --hero-muted:#BFD0C7;
@@ -25,7 +31,9 @@
   --hero-bg:#17302A; --hero-fg:#EAF0E6; --hero-muted:#9FB6AB; color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -103,6 +111,8 @@ table.hours td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align
 table.hours td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 footer.foot .wrap{padding-block:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.owner-link{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.owner-link:hover{color:var(--fg)}
 
 @media (max-width:760px){
   .hero-grid{grid-template-columns:minmax(0,1fr);padding-block:40px}
@@ -112,8 +122,9 @@ footer.foot .wrap{padding-block:24px;display:flex;justify-content:space-between;
   .sec{padding-block:44px}
 }
 
-/* admin */
+/* панель владельца */
 .fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:.8rem 1.2rem;border-radius:999px}
+.toast{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--fg);color:var(--bg);padding:.6rem .9rem;border-radius:8px;font-size:.88rem;font-weight:700;max-width:min(360px,calc(100% - 32px))}
 .scrim{position:fixed;inset:0;background:rgba(8,14,11,.55);z-index:50}
 .panel{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);z-index:51;background:var(--surface);color:var(--fg);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
 .phead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px 16px}
@@ -135,26 +146,36 @@ footer.foot .wrap{padding-block:24px;display:flex;justify-content:space-between;
 .lab{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted);min-width:0}
 .in{width:100%;font:inherit;font-size:.95rem;font-weight:400;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem}
 textarea.in{resize:vertical}
-.aitem .in{background:var(--surface)}
 .chk{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;color:var(--fg)}
 .chk input{width:18px;height:18px;accent-color:var(--brand)}
 .hint{font-size:.85rem;color:var(--muted)}
+.hint a{color:var(--brand);font-weight:700}
+.steps{margin:0;padding-left:1.2rem;display:grid;gap:6px;font-size:.88rem;color:var(--muted)}
 .icon-btn{font:inherit;width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
 .icon-btn:disabled{opacity:.35;cursor:default}
 </style>
+</head>
+<body>
 
-<div id="site-root" data-keep></div>
-<div id="admin-root" data-keep></div>
+<div id="site-root"></div>
+<div id="admin-root"></div>
 
-<script type="application/json" id="state" data-keep>{"hero":{"title":"Кофе, который хочется пить медленно","text":"Берём зерно у обжарщиков, которых знаем лично, варим на хорошей воде и каждое утро печём свежие десерты."},"notice":{"on":true,"text":"По субботам в 11:00 открытая дегустация нового зерна"},"about":{"title":"О кофейне","text":"Maria — небольшая кофейня для тех, кто никуда не спешит. Зерно мы меняем каждый месяц, поэтому у фильтр-кофе всегда есть сорт дня.\n\nВыпечку готовим утром, к открытию. Заходите на чашку кофе или оставайтесь с книгой на весь день."},"menu":[{"id":"c1","name":"Кофе","items":[{"id":"i1","name":"Эспрессо","desc":"Двойной шот, плотная крема","price":"150","tag":"","stop":false},{"id":"i2","name":"Американо","desc":"Эспрессо с горячей водой","price":"190","tag":"","stop":false},{"id":"i3","name":"Капучино","desc":"Эспрессо и молочная пенка, 250 мл","price":"250","tag":"","stop":false},{"id":"i4","name":"Латте","desc":"Мягкий вкус, много молока, 350 мл","price":"280","tag":"","stop":false},{"id":"i5","name":"Флэт уайт","desc":"Двойной шот и бархатное молоко","price":"290","tag":"Хит","stop":false},{"id":"i6","name":"Раф","desc":"Со сливками и ванильным сахаром","price":"320","tag":"","stop":false},{"id":"i7","name":"Фильтр-кофе","desc":"Сорт дня, уточняйте у бариста","price":"220","tag":"","stop":false}]},{"id":"c2","name":"Не кофе","items":[{"id":"i8","name":"Чай листовой","desc":"Чёрный, зелёный, травяной сбор","price":"240","tag":"","stop":false},{"id":"i9","name":"Какао","desc":"На молоке, с маршмеллоу","price":"270","tag":"","stop":false},{"id":"i10","name":"Домашний лимонад","desc":"Цитрусы, мята, лёд","price":"280","tag":"Новинка","stop":false}]},{"id":"c3","name":"Выпечка и десерты","items":[{"id":"i11","name":"Круассан","desc":"Сливочный, с хрустящей корочкой","price":"190","tag":"","stop":false},{"id":"i12","name":"Чизкейк","desc":"Классический, с ягодным соусом","price":"330","tag":"Хит","stop":false},{"id":"i13","name":"Сырники","desc":"Со сметаной и джемом, три штуки","price":"360","tag":"","stop":true}]}],"contacts":{"address":"ул. Примерная, 12","phone":"+7 (900) 000-00-00","email":"hello@maria-cafe.example","instagram":"@maria.coffee","hours":[{"days":"Пн–Пт","time":"08:00–21:00"},{"days":"Сб–Вс","time":"09:00–22:00"}]}}</script>
+<script type="application/json" id="state">{"hero":{"title":"Кофе, который хочется пить медленно","text":"Берём зерно у обжарщиков, которых знаем лично, варим на хорошей воде и каждое утро печём свежие десерты."},"notice":{"on":true,"text":"По субботам в 11:00 открытая дегустация нового зерна"},"about":{"title":"О кофейне","text":"Maria — небольшая кофейня для тех, кто никуда не спешит. Зерно мы меняем каждый месяц, поэтому у фильтр-кофе всегда есть сорт дня.\n\nВыпечку готовим утром, к открытию. Заходите на чашку кофе или оставайтесь с книгой на весь день."},"menu":[{"id":"c1","name":"Кофе","items":[{"id":"i1","name":"Эспрессо","desc":"Двойной шот, плотная крема","price":"150","tag":"","stop":false},{"id":"i2","name":"Американо","desc":"Эспрессо с горячей водой","price":"190","tag":"","stop":false},{"id":"i3","name":"Капучино","desc":"Эспрессо и молочная пенка, 250 мл","price":"250","tag":"","stop":false},{"id":"i4","name":"Латте","desc":"Мягкий вкус, много молока, 350 мл","price":"280","tag":"","stop":false},{"id":"i5","name":"Флэт уайт","desc":"Двойной шот и бархатное молоко","price":"290","tag":"Хит","stop":false},{"id":"i6","name":"Раф","desc":"Со сливками и ванильным сахаром","price":"320","tag":"","stop":false},{"id":"i7","name":"Фильтр-кофе","desc":"Сорт дня, уточняйте у бариста","price":"220","tag":"","stop":false}]},{"id":"c2","name":"Не кофе","items":[{"id":"i8","name":"Чай листовой","desc":"Чёрный, зелёный, травяной сбор","price":"240","tag":"","stop":false},{"id":"i9","name":"Какао","desc":"На молоке, с маршмеллоу","price":"270","tag":"","stop":false},{"id":"i10","name":"Домашний лимонад","desc":"Цитрусы, мята, лёд","price":"280","tag":"Новинка","stop":false}]},{"id":"c3","name":"Выпечка и десерты","items":[{"id":"i11","name":"Круассан","desc":"Сливочный, с хрустящей корочкой","price":"190","tag":"","stop":false},{"id":"i12","name":"Чизкейк","desc":"Классический, с ягодным соусом","price":"330","tag":"Хит","stop":false},{"id":"i13","name":"Сырники","desc":"Со сметаной и джемом, три штуки","price":"360","tag":"","stop":true}]}],"contacts":{"address":"ул. Примерная, 12","phone":"+7 (900) 000-00-00","email":"hello@maria-cafe.example","instagram":"@maria.coffee","hours":[{"days":"Пн–Пт","time":"08:00–21:00"},{"days":"Сб–Вс","time":"09:00–22:00"}]}}</script>
 
-<script data-keep>
+<script>
 (function () {
+  var GH = { owner: 'amihajlenko274-hub', repo: 'maria-cafe', branch: 'main', path: 'index.html' };
+  var API = 'https://api.github.com/repos/' + GH.owner + '/' + GH.repo;
+  var KEY = 'maria_gh_token';
+  var STATE_RE = /(<script type="application\/json" id="state">)([\s\S]*?)(<\/script>)/;
+
   var state = JSON.parse(document.getElementById('state').textContent);
   var $site = document.getElementById('site-root');
   var $admin = document.getElementById('admin-root');
-  var canAdmin = false, filter = 'all';
-  var draft = null, tab = 'menu', confirmKey = null, saving = false, msg = '', resetScroll = false;
+  var canAdmin = false, filter = 'all', token = '';
+  var draft = null, tab = 'menu', confirmKey = null, saving = false, opening = false, msg = '', resetScroll = false;
+  var fileSha = '', fileText = '';
+  var loginOpen = false, loginMsg = '', loginBusy = false, loginVal = '', fabMsg = '', fabTimer = null;
 
   function uid() { return Math.random().toString(36).slice(2, 8); }
 
@@ -230,7 +251,6 @@ textarea.in{resize:vertical}
             h('a', { class: 'btn alt', href: '#contacts' }, 'Как нас найти'))),
         h('div', { class: 'hero-art', html: ringSvg() }))));
 
-    /* меню */
     var cats = state.menu.filter(function (k) { return k.items.length; });
     if (filter !== 'all' && !cats.some(function (k) { return k.id === filter; })) filter = 'all';
     var shown = filter === 'all' ? cats : cats.filter(function (k) { return k.id === filter; });
@@ -256,14 +276,12 @@ textarea.in{resize:vertical}
             }));
         })) : h('p', { class: 'empty' }, 'Меню скоро появится.'))));
 
-    /* о нас */
     var paras = String(state.about.text || '').split(/\n+/).filter(function (s) { return s.trim(); });
     nodes.push(h('section', { class: 'sec about', id: 'about' },
       h('div', { class: 'wrap about-grid' },
         h('h2', null, state.about.title),
         h('div', { class: 'about-text' }, paras.map(function (t) { return h('p', null, t); })))));
 
-    /* контакты */
     var facts = [['Адрес', c.address], ['Телефон', c.phone], ['Почта', c.email], ['Instagram', c.instagram]]
       .filter(function (r) { return r[1]; });
     nodes.push(h('section', { class: 'sec', id: 'contacts' },
@@ -277,12 +295,107 @@ textarea.in{resize:vertical}
               return h('tr', null, h('td', null, r.days), h('td', null, r.time));
             }))))))));
 
-    nodes.push(h('footer', { class: 'foot' }, h('div', { class: 'wrap' }, h('span', null, '© ' + new Date().getFullYear() + ' Maria'), h('span', null, 'Кофейня'))));
+    nodes.push(h('footer', { class: 'foot' }, h('div', { class: 'wrap' },
+      h('span', null, '© ' + new Date().getFullYear() + ' Maria'),
+      h('button', { class: 'owner-link', type: 'button', onclick: function () {
+        if (canAdmin) { openAdmin(); } else { loginOpen = true; loginMsg = ''; renderAdmin(); }
+      } }, canAdmin ? 'Управление сайтом' : 'Вход для владельца'))));
 
     $site.replaceChildren.apply($site, nodes);
   }
 
-  /* ---------- админ-панель ---------- */
+  /* ---------- GitHub ---------- */
+  function ghHeaders() {
+    return { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  }
+  function b64decode(b) {
+    var bin = atob(String(b).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function b64encode(s) {
+    var bytes = new TextEncoder().encode(s);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(bin);
+  }
+  async function loadLatest() {
+    var r = await fetch(API + '/contents/' + GH.path + '?ref=' + GH.branch + '&_=' + Date.now(), { headers: ghHeaders(), cache: 'no-store' });
+    if (!r.ok) throw { status: r.status };
+    var d = await r.json();
+    var text = b64decode(d.content);
+    var m = text.match(STATE_RE);
+    if (!m) throw { status: 0 };
+    var parsed = JSON.parse(m[2]);
+    fileSha = d.sha; fileText = text;
+    return parsed;
+  }
+
+  function setFabMsg(t) {
+    fabMsg = t;
+    clearTimeout(fabTimer);
+    renderAdmin();
+    fabTimer = setTimeout(function () { fabMsg = ''; renderAdmin(); }, 6000);
+  }
+
+  async function login(tok) {
+    tok = String(tok || '').trim();
+    if (!tok) { loginMsg = 'Вставьте токен.'; renderAdmin(); return; }
+    loginBusy = true; loginMsg = ''; renderAdmin();
+    try {
+      var r = await fetch(API, { headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json' } });
+      if (r.status === 401) { loginMsg = 'Токен не подошёл. Проверьте, что вставили его целиком.'; }
+      else if (r.status === 404 || r.status === 403) { loginMsg = 'Токен не видит репозиторий ' + GH.repo + '. При создании выберите именно его.'; }
+      else if (!r.ok) { loginMsg = 'GitHub ответил ошибкой ' + r.status + '. Попробуйте позже.'; }
+      else {
+        var d = await r.json();
+        if (d.permissions && d.permissions.push === false) {
+          loginMsg = 'У токена нет права записи. Нужно Contents: Read and write.';
+        } else {
+          token = tok;
+          try { localStorage.setItem(KEY, tok); } catch (e) { /* токен останется только на время открытой вкладки */ }
+          canAdmin = true; loginOpen = false; loginVal = ''; loginBusy = false;
+          renderSite(); renderAdmin();
+          openAdmin();
+          return;
+        }
+      }
+    } catch (e) {
+      loginMsg = 'Нет связи с GitHub. Проверьте интернет.';
+    }
+    loginBusy = false; renderAdmin();
+  }
+  function logout() {
+    token = ''; canAdmin = false; draft = null; fileSha = ''; fileText = '';
+    try { localStorage.removeItem(KEY); } catch (e) { /* без хранилища выходить не из чего */ }
+    renderSite(); renderAdmin();
+  }
+  function closeLogin() { if (loginBusy) return; loginOpen = false; loginMsg = ''; renderAdmin(); }
+
+  function renderLogin() {
+    var input = h('input', { class: 'in', id: 'ghtoken', type: 'password', autocomplete: 'off', placeholder: 'github_pat_…', value: loginVal, oninput: function (e) { loginVal = e.target.value; } });
+    var panel = h('aside', { class: 'panel', role: 'dialog', 'aria-label': 'Вход для владельца' },
+      h('div', { class: 'phead' }, h('h2', null, 'Вход для владельца'),
+        h('button', { class: 'btn ghost sm', type: 'button', onclick: closeLogin, disabled: loginBusy }, 'Закрыть')),
+      h('div', { class: 'pbody' }, h('div', { class: 'stack' },
+        h('p', { class: 'hint' }, 'Вставьте токен GitHub с правом записи в репозиторий сайта. Он хранится только в этом браузере, посетители его не видят.'),
+        h('label', { class: 'lab', for: 'ghtoken' }, 'Токен доступа', input),
+        h('p', { class: 'hint' }, h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener' }, 'Создать токен на GitHub')),
+        h('ol', { class: 'steps' },
+          h('li', null, 'В поле Token name впишите maria-cafe, срок действия выберите на год.'),
+          h('li', null, 'В Repository access выберите Only select repositories и отметьте ' + GH.repo + '.'),
+          h('li', null, 'В Permissions откройте Repository permissions и для Contents выберите Read and write.'),
+          h('li', null, 'Нажмите Generate token, скопируйте токен и вставьте его сюда.')))),
+      h('div', { class: 'pfoot' },
+        loginMsg ? h('p', { class: 'msg', role: 'status' }, loginMsg) : null,
+        h('div', { class: 'prow' },
+          h('button', { class: 'btn ghost', type: 'button', onclick: closeLogin, disabled: loginBusy }, 'Отмена'),
+          h('button', { class: 'btn', type: 'button', onclick: function () { login(loginVal); }, disabled: loginBusy }, loginBusy ? 'Проверяем…' : 'Войти'))));
+    $admin.append(h('div', { class: 'scrim', onclick: closeLogin }), panel);
+  }
+
+  /* ---------- панель управления ---------- */
   function fld(label, val, set, o) {
     o = o || {};
     var id = 'f' + uid();
@@ -378,16 +491,19 @@ textarea.in{resize:vertical}
     var st = prev && !resetScroll ? prev.scrollTop : 0;
     resetScroll = false;
     $admin.replaceChildren();
-    if (!canAdmin) return;
+    if (!canAdmin) { if (loginOpen) renderLogin(); return; }
     if (!draft) {
-      $admin.append(h('button', { class: 'btn fab', type: 'button', onclick: openAdmin }, 'Управление сайтом'));
+      if (fabMsg) $admin.append(h('p', { class: 'toast', role: 'status' }, fabMsg));
+      $admin.append(h('button', { class: 'btn fab', type: 'button', disabled: opening, onclick: openAdmin }, opening ? 'Загружаем…' : 'Управление сайтом'));
       return;
     }
     var tabs = [['menu', 'Меню'], ['texts', 'Тексты'], ['contacts', 'Контакты']];
     var body = h('div', { class: 'pbody' }, tab === 'menu' ? menuEditor() : tab === 'texts' ? textsEditor() : contactsEditor());
     var panel = h('aside', { class: 'panel', role: 'dialog', 'aria-label': 'Управление сайтом' },
       h('div', { class: 'phead' }, h('h2', null, 'Управление сайтом'),
-        h('button', { class: 'btn ghost sm', type: 'button', onclick: closeAdmin, disabled: saving }, 'Закрыть')),
+        h('div', { class: 'ctl' },
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: logout, disabled: saving }, 'Выйти'),
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: closeAdmin, disabled: saving }, 'Закрыть'))),
       h('div', { class: 'tabs', role: 'tablist' }, tabs.map(function (t) {
         return h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(tab === t[0]), onclick: function () { tab = t[0]; resetScroll = true; renderAdmin(); } }, t[1]);
       })),
@@ -396,12 +512,29 @@ textarea.in{resize:vertical}
         msg ? h('p', { class: 'msg', role: 'status' }, msg) : null,
         h('div', { class: 'prow' },
           h('button', { class: 'btn ghost', type: 'button', onclick: closeAdmin, disabled: saving }, 'Отмена'),
-          h('button', { class: 'btn', type: 'button', onclick: save, disabled: saving }, saving ? 'Публикуем…' : 'Сохранить и опубликовать'))));
+          h('button', { class: 'btn', type: 'button', onclick: save, disabled: saving }, saving ? 'Сохраняем…' : 'Сохранить и опубликовать'))));
     $admin.append(h('div', { class: 'scrim', onclick: closeAdmin }), panel);
     body.scrollTop = st;
   }
 
-  function openAdmin() { draft = JSON.parse(JSON.stringify(state)); tab = 'menu'; msg = ''; confirmKey = null; renderAdmin(); }
+  async function openAdmin() {
+    if (opening || !canAdmin) return;
+    opening = true; renderAdmin();
+    try {
+      var latest = await loadLatest();
+      state = latest; renderSite();
+      draft = JSON.parse(JSON.stringify(state));
+      tab = 'menu'; msg = ''; confirmKey = null;
+      opening = false; renderAdmin();
+    } catch (e) {
+      opening = false;
+      if (e && (e.status === 401 || e.status === 403)) {
+        logout(); loginOpen = true; loginMsg = 'Токен больше не действует. Войдите заново.'; renderAdmin();
+      } else {
+        setFabMsg('Не удалось получить свежую версию с GitHub. Попробуйте ещё раз.');
+      }
+    }
+  }
   function closeAdmin() { if (saving) return; draft = null; msg = ''; confirmKey = null; renderAdmin(); }
 
   function clean(d) {
@@ -424,54 +557,43 @@ textarea.in{resize:vertical}
     return o;
   }
 
-  /* ---------- публикация ---------- */
-  var PREFIX = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' +
-    ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}' +
-    'body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}' +
-    '</style></head><body>';
-
-  function buildDoc(st) {
-    var parts = [];
-    document.querySelectorAll('[data-keep]').forEach(function (el) {
-      var c = el.cloneNode(true);
-      if (c.id === 'site-root' || c.id === 'admin-root') c.textContent = '';
-      if (c.id === 'state') c.textContent = JSON.stringify(st).replace(/</g, '\\u003c');
-      parts.push(c.outerHTML);
-    });
-    return PREFIX + parts.join('\n') + '</body></html>';
-  }
-
   async function save() {
     if (saving) return;
     saving = true; msg = '';
     var out = clean(draft);
     renderAdmin();
     try {
-      var art = await window.claude.use('artifact');
-      if (!art) throw { code: 'not_granted' };
-      await art.publish(buildDoc(out));
-      msg = 'Опубликовано. Страница обновляется…';
-      renderAdmin();
+      var json = JSON.stringify(out).replace(/</g, '\\u003c');
+      var next = fileText.replace(STATE_RE, function (m, a, b, c) { return a + json + c; });
+      var r = await fetch(API + '/contents/' + GH.path, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders()),
+        body: JSON.stringify({ message: 'Обновление меню и текстов через панель сайта', content: b64encode(next), sha: fileSha, branch: GH.branch })
+      });
+      if (!r.ok) throw { status: r.status };
+      var d = await r.json();
+      if (d && d.content && d.content.sha) fileSha = d.content.sha;
+      fileText = next; state = out; draft = null; saving = false;
+      renderSite();
+      setFabMsg('Сохранено. Для посетителей сайт обновится примерно через минуту.');
     } catch (e) {
       saving = false;
-      var code = e && e.code;
-      msg = code === 'conflict' ? 'Сайт только что изменили в другом окне. Страница обновится, повторите правку.'
-        : (code === 'not_writer' || code === 'not_granted') ? 'У вас нет прав на изменение этого сайта.'
-        : code === 'too_large' ? 'Страница получилась слишком большой.'
-        : 'Не удалось опубликовать. Попробуйте ещё раз.';
+      var s = e && e.status;
+      msg = s === 409 || s === 422 ? 'Файл на GitHub изменился. Нажмите «Закрыть» и откройте управление заново.'
+        : s === 401 || s === 403 ? 'Токен не принят или у него нет права записи (нужно Contents: Read and write).'
+        : s === 404 ? 'Токен не видит репозиторий или файл index.html.'
+        : 'Не удалось сохранить. Проверьте связь и попробуйте ещё раз.';
       renderAdmin();
     }
   }
 
   renderSite();
   renderAdmin();
-  (async function () {
-    try {
-      if (!window.claude || !window.claude.use) return;
-      var u = await window.claude.use('user');
-      var a = await window.claude.use('artifact');
-      if (u && a && (await u.canEdit())) { canAdmin = true; renderAdmin(); }
-    } catch (e) { /* без прав управления сайт остаётся обычной страницей */ }
-  })();
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) { token = saved; canAdmin = true; renderSite(); renderAdmin(); }
+  } catch (e) { /* без хранилища вход нужно повторять при каждом открытии */ }
 })();
 </script>
+</body>
+</html>
