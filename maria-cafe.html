@@ -1,0 +1,477 @@
+<title data-keep>Кофейня Maria</title>
+<meta name="claude:viewport-fit-sides" content="cover" data-keep>
+<link data-keep rel="preconnect" href="https://fonts.googleapis.com">
+<link data-keep rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link data-keep rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+<style data-keep>
+/* Layout: тёмно-зелёный главный блок с вращающимся кольцом вокруг логотипа, ниже светлое меню с пунктирными лидерами цен, внизу контакты. Админ-панель выезжает справа. */
+:root{
+  --bg:#EDEFE8; --surface:#F7F8F3; --fg:#17231F; --muted:#55645D; --line:#C9D0C4;
+  --brand:#2F5D50; --on-brand:#F4F6EF; --accent:#D9A21B; --danger:#B3382C;
+  --hero-bg:#2A5246; --hero-fg:#F1F4EC; --hero-muted:#BFD0C7;
+  --ff-display:'Unbounded','Trebuchet MS',sans-serif;
+  --ff-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1814; --surface:#16231E; --fg:#E8EDE4; --muted:#9BAAA1; --line:#2A3A33;
+    --brand:#5E9C88; --on-brand:#0C1612; --accent:#E4B23A; --danger:#E9806F;
+    --hero-bg:#17302A; --hero-fg:#EAF0E6; --hero-muted:#9FB6AB; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1814; --surface:#16231E; --fg:#E8EDE4; --muted:#9BAAA1; --line:#2A3A33;
+  --brand:#5E9C88; --on-brand:#0C1612; --accent:#E4B23A; --danger:#E9806F;
+  --hero-bg:#17302A; --hero-fg:#EAF0E6; --hero-muted:#9FB6AB; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--ff-display);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+p{margin:0}
+
+/* header */
+.top{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.wm{font-family:var(--ff-display);font-weight:700;font-size:1.35rem;letter-spacing:.01em}
+.bar nav{display:flex;gap:20px;font-weight:500;font-size:.95rem}
+.bar nav a{text-decoration:none;color:var(--muted);padding:4px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{color:var(--fg);border-bottom-color:var(--accent)}
+
+/* notice */
+.notice{background:var(--accent);color:#17231F;font-weight:700;font-size:.92rem}
+.notice .wrap{padding-block:9px}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 48px;align-items:center;padding-block:56px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-muted);margin-bottom:16px}
+.hero h1{font-size:clamp(1.8rem,4.4vw,3.1rem)}
+.hero-copy .sub{margin-top:20px;max-width:46ch;color:var(--hero-muted);font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(100%,340px);height:auto;display:block}
+.ring-text{font-family:var(--ff-display);font-size:13px;font-weight:500;fill:var(--hero-fg)}
+@media (prefers-reduced-motion:no-preference){.ring{transform-origin:160px 160px;animation:spin 60s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* buttons */
+.btn{font:inherit;font-weight:700;font-size:.95rem;padding:.65rem 1.15rem;border-radius:8px;border:1.5px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.sm{padding:.35rem .65rem;font-size:.82rem}
+.hero .btn{background:var(--accent);border-color:var(--accent);color:#17231F}
+.hero .btn.alt{background:transparent;color:var(--hero-fg);border-color:rgba(241,244,236,.45)}
+
+/* sections */
+.sec{padding-block:64px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 24px;margin-bottom:32px}
+.sec h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.85rem;font-weight:700;padding:.4rem .9rem;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px 56px}
+.cat h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);padding-bottom:10px;border-bottom:2px solid var(--fg);margin-bottom:6px;font-family:var(--ff-body);font-weight:700}
+.item{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.item .row{display:flex;align-items:baseline;gap:10px}
+.item .name{font-weight:700;min-width:0}
+.item .lead{flex:1;min-width:12px;border-bottom:1.5px dotted var(--muted);transform:translateY(-4px);opacity:.55}
+.item .price{font-family:var(--ff-display);font-weight:500;font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.item .desc{color:var(--muted);font-size:.9rem;margin-top:2px;max-width:46ch}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:4px;background:var(--accent);color:#17231F;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px}
+.item.stop .name,.item.stop .price{color:var(--muted);text-decoration:line-through}
+.item.stop .tag{background:var(--line);color:var(--muted)}
+.empty{color:var(--muted);padding:24px 0}
+
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px}
+.about-text{display:grid;gap:16px;max-width:60ch;font-size:1.05rem}
+
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px}
+.contact-grid h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-family:var(--ff-body);margin-bottom:14px}
+dl.facts{margin:0;display:grid;gap:14px}
+dl.facts div{display:grid;gap:2px}
+dl.facts dt{font-size:.8rem;color:var(--muted);font-weight:500}
+dl.facts dd{margin:0;font-weight:700;overflow-wrap:anywhere;user-select:all}
+table.hours{border-collapse:collapse;width:100%}
+table.hours td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+table.hours td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer.foot .wrap{padding-block:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);padding-block:40px}
+  .hero-art{order:-1}
+  .hero-art svg{width:min(70%,240px)}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .sec{padding-block:44px}
+}
+
+/* admin */
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:.8rem 1.2rem;border-radius:999px}
+.scrim{position:fixed;inset:0;background:rgba(8,14,11,.55);z-index:50}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);z-index:51;background:var(--surface);color:var(--fg);display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px 16px}
+.phead h2{font-size:1.05rem}
+.tabs{display:flex;gap:4px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 16px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-weight:700;font-size:.9rem;padding:.6rem .9rem;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.pbody{flex:1;min-height:0;overflow-y:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 24px 16px}
+.pfoot{border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) 16px;display:grid;gap:10px;background:var(--surface)}
+.prow{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.msg{font-size:.88rem;font-weight:700}
+.stack{display:grid;gap:20px}
+.acat{display:grid;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--line)}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.aitem{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:10px}
+.arow2{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
+.lab{display:grid;gap:4px;font-size:.78rem;font-weight:700;color:var(--muted);min-width:0}
+.in{width:100%;font:inherit;font-size:.95rem;font-weight:400;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.5rem .65rem}
+textarea.in{resize:vertical}
+.aitem .in{background:var(--surface)}
+.chk{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:500;color:var(--fg)}
+.chk input{width:18px;height:18px;accent-color:var(--brand)}
+.hint{font-size:.85rem;color:var(--muted)}
+.icon-btn{font:inherit;width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.icon-btn:disabled{opacity:.35;cursor:default}
+</style>
+
+<div id="site-root" data-keep></div>
+<div id="admin-root" data-keep></div>
+
+<script type="application/json" id="state" data-keep>{"hero":{"title":"Кофе, который хочется пить медленно","text":"Берём зерно у обжарщиков, которых знаем лично, варим на хорошей воде и каждое утро печём свежие десерты."},"notice":{"on":true,"text":"По субботам в 11:00 открытая дегустация нового зерна"},"about":{"title":"О кофейне","text":"Maria — небольшая кофейня для тех, кто никуда не спешит. Зерно мы меняем каждый месяц, поэтому у фильтр-кофе всегда есть сорт дня.\n\nВыпечку готовим утром, к открытию. Заходите на чашку кофе или оставайтесь с книгой на весь день."},"menu":[{"id":"c1","name":"Кофе","items":[{"id":"i1","name":"Эспрессо","desc":"Двойной шот, плотная крема","price":"150","tag":"","stop":false},{"id":"i2","name":"Американо","desc":"Эспрессо с горячей водой","price":"190","tag":"","stop":false},{"id":"i3","name":"Капучино","desc":"Эспрессо и молочная пенка, 250 мл","price":"250","tag":"","stop":false},{"id":"i4","name":"Латте","desc":"Мягкий вкус, много молока, 350 мл","price":"280","tag":"","stop":false},{"id":"i5","name":"Флэт уайт","desc":"Двойной шот и бархатное молоко","price":"290","tag":"Хит","stop":false},{"id":"i6","name":"Раф","desc":"Со сливками и ванильным сахаром","price":"320","tag":"","stop":false},{"id":"i7","name":"Фильтр-кофе","desc":"Сорт дня, уточняйте у бариста","price":"220","tag":"","stop":false}]},{"id":"c2","name":"Не кофе","items":[{"id":"i8","name":"Чай листовой","desc":"Чёрный, зелёный, травяной сбор","price":"240","tag":"","stop":false},{"id":"i9","name":"Какао","desc":"На молоке, с маршмеллоу","price":"270","tag":"","stop":false},{"id":"i10","name":"Домашний лимонад","desc":"Цитрусы, мята, лёд","price":"280","tag":"Новинка","stop":false}]},{"id":"c3","name":"Выпечка и десерты","items":[{"id":"i11","name":"Круассан","desc":"Сливочный, с хрустящей корочкой","price":"190","tag":"","stop":false},{"id":"i12","name":"Чизкейк","desc":"Классический, с ягодным соусом","price":"330","tag":"Хит","stop":false},{"id":"i13","name":"Сырники","desc":"Со сметаной и джемом, три штуки","price":"360","tag":"","stop":true}]}],"contacts":{"address":"ул. Примерная, 12","phone":"+7 (900) 000-00-00","email":"hello@maria-cafe.example","instagram":"@maria.coffee","hours":[{"days":"Пн–Пт","time":"08:00–21:00"},{"days":"Сб–Вс","time":"09:00–22:00"}]}}</script>
+
+<script data-keep>
+(function () {
+  var state = JSON.parse(document.getElementById('state').textContent);
+  var $site = document.getElementById('site-root');
+  var $admin = document.getElementById('admin-root');
+  var canAdmin = false, filter = 'all';
+  var draft = null, tab = 'menu', confirmKey = null, saving = false, msg = '', resetScroll = false;
+
+  function uid() { return Math.random().toString(36).slice(2, 8); }
+
+  function h(tag, props) {
+    var e = document.createElement(tag);
+    var p = props || {};
+    Object.keys(p).forEach(function (k) {
+      var v = p[k];
+      if (k === 'class') e.className = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+      else if (v === true) e.setAttribute(k, '');
+      else if (v !== false && v != null) e.setAttribute(k, v);
+    });
+    var kids = [];
+    for (var i = 2; i < arguments.length; i++) kids = kids.concat(arguments[i]);
+    kids.forEach(function (c) {
+      if (c == null || c === false) return;
+      e.append(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+    return e;
+  }
+
+  /* ---------- логотип ---------- */
+  var SHAPES =
+    '<circle cx="32" cy="32" r="30" fill="var(--lg-bg)"/>' +
+    '<path d="M23 27V14l7 8 7-8v13" fill="none" stroke="var(--lg-m)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M17 33h26v5a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11z" fill="var(--lg-cup)"/>' +
+    '<path d="M43 35.5h2a4.5 4.5 0 0 1 0 9h-3.5" fill="none" stroke="var(--lg-cup)" stroke-width="3" stroke-linecap="round"/>';
+
+  function logoSvg(size) {
+    return '<svg viewBox="0 0 64 64" width="' + size + '" height="' + size + '" role="img" aria-label="Логотип Maria" style="--lg-bg:var(--brand);--lg-m:var(--on-brand);--lg-cup:var(--accent)">' + SHAPES + '</svg>';
+  }
+  function ringSvg() {
+    return '<svg viewBox="0 0 320 320" role="img" aria-label="Логотип Maria" style="--lg-bg:var(--accent);--lg-m:var(--hero-bg);--lg-cup:var(--hero-bg)">' +
+      '<g class="ring"><defs><path id="ringpath" d="M160,160 m-130,0 a130,130 0 1,1 260,0 a130,130 0 1,1 -260,0"/></defs>' +
+      '<text class="ring-text"><textPath href="#ringpath" textLength="805" lengthAdjust="spacing">КОФЕ · ЧАЙ · ДЕСЕРТЫ · ЗЁРНА · КОФЕ · ЧАЙ · ДЕСЕРТЫ · ЗЁРНА · </textPath></text></g>' +
+      '<circle cx="160" cy="160" r="88" fill="none" stroke="var(--hero-fg)" stroke-opacity=".22"/>' +
+      '<g transform="translate(88 88) scale(2.25)">' + SHAPES + '</g></svg>';
+  }
+
+  function price(p) {
+    var s = String(p == null ? '' : p).trim();
+    if (!s) return '';
+    return /^[0-9][0-9\s.,]*$/.test(s) ? s + ' ₽' : s;
+  }
+
+  /* ---------- публичный сайт ---------- */
+  function renderSite() {
+    var c = state.contacts;
+    var nodes = [];
+
+    nodes.push(h('header', { class: 'top', id: 'top' },
+      h('div', { class: 'wrap bar' },
+        h('a', { class: 'brand', href: '#top' }, h('span', { html: logoSvg(40) }), h('span', { class: 'wm' }, 'Maria')),
+        h('nav', { 'aria-label': 'Разделы' },
+          h('a', { href: '#menu' }, 'Меню'),
+          h('a', { href: '#about' }, 'О нас'),
+          h('a', { href: '#contacts' }, 'Контакты')))));
+
+    if (state.notice.on && state.notice.text) {
+      nodes.push(h('div', { class: 'notice' }, h('div', { class: 'wrap' }, state.notice.text)));
+    }
+
+    nodes.push(h('section', { class: 'hero' },
+      h('div', { class: 'wrap hero-grid' },
+        h('div', { class: 'hero-copy' },
+          h('p', { class: 'eyebrow' }, 'Кофейня' + (c.address ? ' · ' + c.address : '')),
+          h('h1', null, state.hero.title),
+          h('p', { class: 'sub' }, state.hero.text),
+          h('div', { class: 'cta' },
+            h('a', { class: 'btn', href: '#menu' }, 'Смотреть меню'),
+            h('a', { class: 'btn alt', href: '#contacts' }, 'Как нас найти'))),
+        h('div', { class: 'hero-art', html: ringSvg() }))));
+
+    /* меню */
+    var cats = state.menu.filter(function (k) { return k.items.length; });
+    if (filter !== 'all' && !cats.some(function (k) { return k.id === filter; })) filter = 'all';
+    var shown = filter === 'all' ? cats : cats.filter(function (k) { return k.id === filter; });
+    nodes.push(h('section', { class: 'sec', id: 'menu' },
+      h('div', { class: 'wrap' },
+        h('div', { class: 'sec-head' },
+          h('h2', null, 'Меню'),
+          cats.length > 1 ? h('div', { class: 'chips' },
+            [{ id: 'all', name: 'Всё меню' }].concat(cats).map(function (k) {
+              return h('button', { class: 'chip', type: 'button', 'aria-pressed': String(filter === k.id), onclick: function () { filter = k.id; renderSite(); } }, k.name);
+            })) : null),
+        cats.length ? h('div', { class: 'menu-grid' }, shown.map(function (k) {
+          return h('div', { class: 'cat' },
+            h('h3', null, k.name),
+            k.items.map(function (it) {
+              return h('div', { class: 'item' + (it.stop ? ' stop' : '') },
+                h('div', { class: 'row' },
+                  h('span', { class: 'name' }, it.name,
+                    it.stop ? h('span', { class: 'tag' }, 'Нет в наличии') : (it.tag ? h('span', { class: 'tag' }, it.tag) : null)),
+                  h('span', { class: 'lead', 'aria-hidden': 'true' }),
+                  h('span', { class: 'price' }, price(it.price))),
+                it.desc ? h('p', { class: 'desc' }, it.desc) : null);
+            }));
+        })) : h('p', { class: 'empty' }, 'Меню скоро появится.'))));
+
+    /* о нас */
+    var paras = String(state.about.text || '').split(/\n+/).filter(function (s) { return s.trim(); });
+    nodes.push(h('section', { class: 'sec about', id: 'about' },
+      h('div', { class: 'wrap about-grid' },
+        h('h2', null, state.about.title),
+        h('div', { class: 'about-text' }, paras.map(function (t) { return h('p', null, t); })))));
+
+    /* контакты */
+    var facts = [['Адрес', c.address], ['Телефон', c.phone], ['Почта', c.email], ['Instagram', c.instagram]]
+      .filter(function (r) { return r[1]; });
+    nodes.push(h('section', { class: 'sec', id: 'contacts' },
+      h('div', { class: 'wrap' },
+        h('div', { class: 'sec-head' }, h('h2', null, 'Контакты')),
+        h('div', { class: 'contact-grid' },
+          h('div', null, h('h3', null, 'Как нас найти'),
+            h('dl', { class: 'facts' }, facts.map(function (r) { return h('div', null, h('dt', null, r[0]), h('dd', null, r[1])); }))),
+          h('div', null, h('h3', null, 'Часы работы'),
+            h('table', { class: 'hours' }, h('tbody', null, c.hours.map(function (r) {
+              return h('tr', null, h('td', null, r.days), h('td', null, r.time));
+            }))))))));
+
+    nodes.push(h('footer', { class: 'foot' }, h('div', { class: 'wrap' }, h('span', null, '© ' + new Date().getFullYear() + ' Maria'), h('span', null, 'Кофейня'))));
+
+    $site.replaceChildren.apply($site, nodes);
+  }
+
+  /* ---------- админ-панель ---------- */
+  function fld(label, val, set, o) {
+    o = o || {};
+    var id = 'f' + uid();
+    var el = o.multi
+      ? h('textarea', { class: 'in', id: id, rows: o.rows || 3, oninput: function (e) { set(e.target.value); } }, val || '')
+      : h('input', { class: 'in', id: id, type: 'text', value: val || '', inputmode: o.mode, placeholder: o.ph, oninput: function (e) { set(e.target.value); } });
+    return h('label', { class: 'lab', for: id }, label, el);
+  }
+  function chk(label, val, set) {
+    return h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: !!val, onchange: function (e) { set(e.target.checked); } }), label);
+  }
+  function moveBtns(arr, i) {
+    function mv(d) { var t = arr[i]; arr[i] = arr[i + d]; arr[i + d] = t; renderAdmin(); }
+    return [
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Выше', disabled: i === 0, onclick: function () { mv(-1); } }, '↑'),
+      h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Ниже', disabled: i === arr.length - 1, onclick: function () { mv(1); } }, '↓')
+    ];
+  }
+  function delBtn(key, fn) {
+    return h('button', { class: 'btn danger sm', type: 'button', onclick: function () {
+      if (confirmKey === key) { confirmKey = null; fn(); renderAdmin(); }
+      else { confirmKey = key; renderAdmin(); }
+    } }, confirmKey === key ? 'Точно удалить?' : 'Удалить');
+  }
+
+  function menuEditor() {
+    var wrap = h('div', { class: 'stack' });
+    wrap.append(h('p', { class: 'hint' }, 'Меняйте названия, цены и описания. Позиция с отметкой «Нет в наличии» остаётся в меню, но зачёркнута.'));
+    draft.menu.forEach(function (cat, ci) {
+      var box = h('section', { class: 'acat' },
+        h('div', { class: 'arow' },
+          fld('Категория', cat.name, function (v) { cat.name = v; }),
+          h('div', { class: 'ctl' }, moveBtns(draft.menu, ci), delBtn(cat.id, function () { draft.menu.splice(ci, 1); }))));
+      cat.items.forEach(function (it, ii) {
+        box.append(h('div', { class: 'aitem' },
+          h('div', { class: 'g2' },
+            fld('Название', it.name, function (v) { it.name = v; }),
+            fld('Цена, ₽', it.price, function (v) { it.price = v; }, { mode: 'numeric' })),
+          fld('Описание', it.desc, function (v) { it.desc = v; }, { multi: true, rows: 2 }),
+          h('div', { class: 'arow2' },
+            h('label', { class: 'lab' }, 'Метка',
+              h('select', { class: 'in', onchange: function (e) { it.tag = e.target.value; } },
+                [['', 'Без метки'], ['Новинка', 'Новинка'], ['Хит', 'Хит']].map(function (o) {
+                  return h('option', { value: o[0], selected: it.tag === o[0] }, o[1]);
+                }))),
+            chk('Нет в наличии', it.stop, function (v) { it.stop = v; }),
+            h('div', { class: 'ctl' }, moveBtns(cat.items, ii), delBtn(it.id, function () { cat.items.splice(ii, 1); })))));
+      });
+      box.append(h('div', null, h('button', { class: 'btn ghost sm', type: 'button', onclick: function () {
+        cat.items.push({ id: uid(), name: '', desc: '', price: '', tag: '', stop: false }); renderAdmin();
+      } }, '+ Позиция')));
+      wrap.append(box);
+    });
+    wrap.append(h('div', null, h('button', { class: 'btn', type: 'button', onclick: function () {
+      draft.menu.push({ id: uid(), name: 'Новая категория', items: [] }); renderAdmin();
+    } }, '+ Категория')));
+    return wrap;
+  }
+
+  function textsEditor() {
+    return h('div', { class: 'stack' },
+      fld('Заголовок на главной', draft.hero.title, function (v) { draft.hero.title = v; }, { multi: true, rows: 2 }),
+      fld('Текст под заголовком', draft.hero.text, function (v) { draft.hero.text = v; }, { multi: true, rows: 3 }),
+      chk('Показывать объявление над главным блоком', draft.notice.on, function (v) { draft.notice.on = v; }),
+      fld('Текст объявления (акция, событие)', draft.notice.text, function (v) { draft.notice.text = v; }),
+      fld('Заголовок раздела «О нас»', draft.about.title, function (v) { draft.about.title = v; }),
+      fld('Текст о кофейне (абзацы разделяйте пустой строкой)', draft.about.text, function (v) { draft.about.text = v; }, { multi: true, rows: 8 }));
+  }
+
+  function contactsEditor() {
+    var c = draft.contacts;
+    var wrap = h('div', { class: 'stack' },
+      fld('Адрес', c.address, function (v) { c.address = v; }),
+      fld('Телефон', c.phone, function (v) { c.phone = v; }, { mode: 'tel' }),
+      fld('Почта', c.email, function (v) { c.email = v; }),
+      fld('Instagram', c.instagram, function (v) { c.instagram = v; }),
+      h('p', { class: 'hint' }, 'Часы работы'));
+    c.hours.forEach(function (r, i) {
+      wrap.append(h('div', { class: 'aitem' },
+        h('div', { class: 'g2' },
+          fld('Дни', r.days, function (v) { r.days = v; }),
+          fld('Время', r.time, function (v) { r.time = v; })),
+        h('div', { class: 'ctl' }, moveBtns(c.hours, i), delBtn('h' + i + r.days, function () { c.hours.splice(i, 1); }))));
+    });
+    wrap.append(h('div', null, h('button', { class: 'btn ghost sm', type: 'button', onclick: function () {
+      c.hours.push({ days: '', time: '' }); renderAdmin();
+    } }, '+ Строка')));
+    return wrap;
+  }
+
+  function renderAdmin() {
+    var prev = $admin.querySelector('.pbody');
+    var st = prev && !resetScroll ? prev.scrollTop : 0;
+    resetScroll = false;
+    $admin.replaceChildren();
+    if (!canAdmin) return;
+    if (!draft) {
+      $admin.append(h('button', { class: 'btn fab', type: 'button', onclick: openAdmin }, 'Управление сайтом'));
+      return;
+    }
+    var tabs = [['menu', 'Меню'], ['texts', 'Тексты'], ['contacts', 'Контакты']];
+    var body = h('div', { class: 'pbody' }, tab === 'menu' ? menuEditor() : tab === 'texts' ? textsEditor() : contactsEditor());
+    var panel = h('aside', { class: 'panel', role: 'dialog', 'aria-label': 'Управление сайтом' },
+      h('div', { class: 'phead' }, h('h2', null, 'Управление сайтом'),
+        h('button', { class: 'btn ghost sm', type: 'button', onclick: closeAdmin, disabled: saving }, 'Закрыть')),
+      h('div', { class: 'tabs', role: 'tablist' }, tabs.map(function (t) {
+        return h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(tab === t[0]), onclick: function () { tab = t[0]; resetScroll = true; renderAdmin(); } }, t[1]);
+      })),
+      body,
+      h('div', { class: 'pfoot' },
+        msg ? h('p', { class: 'msg', role: 'status' }, msg) : null,
+        h('div', { class: 'prow' },
+          h('button', { class: 'btn ghost', type: 'button', onclick: closeAdmin, disabled: saving }, 'Отмена'),
+          h('button', { class: 'btn', type: 'button', onclick: save, disabled: saving }, saving ? 'Публикуем…' : 'Сохранить и опубликовать'))));
+    $admin.append(h('div', { class: 'scrim', onclick: closeAdmin }), panel);
+    body.scrollTop = st;
+  }
+
+  function openAdmin() { draft = JSON.parse(JSON.stringify(state)); tab = 'menu'; msg = ''; confirmKey = null; renderAdmin(); }
+  function closeAdmin() { if (saving) return; draft = null; msg = ''; confirmKey = null; renderAdmin(); }
+
+  function clean(d) {
+    var o = JSON.parse(JSON.stringify(d));
+    function t(s) { return String(s == null ? '' : s).trim(); }
+    o.hero.title = t(o.hero.title); o.hero.text = t(o.hero.text);
+    o.notice.text = t(o.notice.text);
+    o.about.title = t(o.about.title); o.about.text = t(o.about.text);
+    o.menu = o.menu.filter(function (k) { return t(k.name); }).map(function (k) {
+      k.name = t(k.name);
+      k.items = k.items.filter(function (i) { return t(i.name); }).map(function (i) {
+        i.name = t(i.name); i.desc = t(i.desc); i.price = t(i.price); return i;
+      });
+      return k;
+    });
+    var c = o.contacts;
+    c.address = t(c.address); c.phone = t(c.phone); c.email = t(c.email); c.instagram = t(c.instagram);
+    c.hours = c.hours.map(function (r) { return { days: t(r.days), time: t(r.time) }; })
+      .filter(function (r) { return r.days || r.time; });
+    return o;
+  }
+
+  /* ---------- публикация ---------- */
+  var PREFIX = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' +
+    ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}' +
+    'body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}' +
+    '</style></head><body>';
+
+  function buildDoc(st) {
+    var parts = [];
+    document.querySelectorAll('[data-keep]').forEach(function (el) {
+      var c = el.cloneNode(true);
+      if (c.id === 'site-root' || c.id === 'admin-root') c.textContent = '';
+      if (c.id === 'state') c.textContent = JSON.stringify(st).replace(/</g, '\\u003c');
+      parts.push(c.outerHTML);
+    });
+    return PREFIX + parts.join('\n') + '</body></html>';
+  }
+
+  async function save() {
+    if (saving) return;
+    saving = true; msg = '';
+    var out = clean(draft);
+    renderAdmin();
+    try {
+      var art = await window.claude.use('artifact');
+      if (!art) throw { code: 'not_granted' };
+      await art.publish(buildDoc(out));
+      msg = 'Опубликовано. Страница обновляется…';
+      renderAdmin();
+    } catch (e) {
+      saving = false;
+      var code = e && e.code;
+      msg = code === 'conflict' ? 'Сайт только что изменили в другом окне. Страница обновится, повторите правку.'
+        : (code === 'not_writer' || code === 'not_granted') ? 'У вас нет прав на изменение этого сайта.'
+        : code === 'too_large' ? 'Страница получилась слишком большой.'
+        : 'Не удалось опубликовать. Попробуйте ещё раз.';
+      renderAdmin();
+    }
+  }
+
+  renderSite();
+  renderAdmin();
+  (async function () {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var u = await window.claude.use('user');
+      var a = await window.claude.use('artifact');
+      if (u && a && (await u.canEdit())) { canAdmin = true; renderAdmin(); }
+    } catch (e) { /* без прав управления сайт остаётся обычной страницей */ }
+  })();
+})();
+</script>
